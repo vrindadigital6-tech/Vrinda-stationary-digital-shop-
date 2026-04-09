@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Vrinda Stationary & Digital Shop | School & Office Needs</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary-purple: #5B2E8E;
+            --accent-gold: #E6B422;
+            --soft-bg: #F9F5FF;
+            --white: #ffffff;
+            --dark-text: #2E1A47;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.03);
+            --shadow-hover: 0 20px 30px rgba(91,46,142,0.12);
+            --border-radius-card: 28px;
+            --transition: all 0.25s ease-out;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--soft-bg);
+            color: var(--dark-text);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3 {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* STICKY NAV */
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            padding: 0.7rem 1.2rem;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .logo-area i {
+            font-size: 2rem;
+            color: var(--primary-purple);
+        }
+        .shop-logo-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.2;
+            color: var(--primary-purple);
+        }
+        .shop-logo-text span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--accent-gold);
+            letter-spacing: 0.5px;
+        }
+        .hamburger {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary-purple);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: white;
+            margin-top: 0.8rem;
+            padding: 1.2rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            gap: 1rem;
+        }
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #ede4f5;
+        }
+
+        /* HERO with animated gradient */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            text-align: center;
+            color: white;
+            isolation: isolate;
+            overflow: hidden;
+            background: linear-gradient(125deg, #6b3fa0, #9b4d96, #e6b422, #5b2e8e);
+            background-size: 260% 260%;
+            animation: gradientShift 12s ease infinite;
+        }
+
+        .hero .shape {
+            position: absolute;
+            background: rgba(255,255,245,0.08);
+            border-radius: 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .shape1 {
+            width: 140px;
+            height: 140px;
+            top: 15%;
+            left: -20px;
+            background: radial-gradient(circle, #ffecb380, #ffe2b080);
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+            animation: floatAround 18s infinite alternate;
+        }
+        .shape2 {
+            width: 220px;
+            height: 220px;
+            bottom: -40px;
+            right: -30px;
+            background: radial-gradient(circle, #c2a0f080, #e6b42240);
+            border-radius: 50%;
+            filter: blur(30px);
+            animation: floatAround 22s infinite alternate-reverse;
+        }
+        .shape3 {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            right: 5%;
+            background: #f3d38260;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+            animation: rotateSlow 20s infinite linear;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(35px, -25px) rotate(8deg); }
+        }
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 10vw, 4rem);
+            font-weight: 700;
+        }
+        .hero .tagline {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #FFE5A3;
+            margin: 0.6rem 0 1.8rem;
+        }
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--primary-purple);
+        }
+        .btn-primary:active { transform: scale(0.96); background: #d4a017; }
+        .btn-outline {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(6px);
+            border: 2px solid white;
+            color: white;
+        }
+        .btn-outline:active { background: rgba(255,255,255,0.35); }
+
+        /* containers */
+        .container {
+            padding: 2.5rem 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-purple);
+        }
+        .section-title span {
+            color: var(--accent-gold);
+            border-bottom: 4px solid var(--accent-gold);
+            padding-bottom: 6px;
+        }
+
+        /* services cards */
+        .services-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(230,180,34,0.2);
+            transition: var(--transition);
+            text-align: center;
+        }
+        .service-card i {
+            font-size: 2.8rem;
+            color: var(--primary-purple);
+            margin-bottom: 1rem;
+        }
+        .service-card:hover { transform: translateY(-5px); background: #fefaf2; }
+
+        /* products grid - 4 items only */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .product-item {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem 0.8rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid #f0e2cf;
+        }
+        .product-item i {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+        .product-item:active { transform: scale(0.97); background: #fef8ef; }
+
+        /* contact & map - without iframe */
+        .contact-row {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .map-link-card {
+            background: #f7f0e6;
+            border-radius: 28px;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--primary-purple);
+            border: 1px solid rgba(230,180,34,0.3);
+            margin: 1.5rem 0 2rem;
+            transition: var(--transition);
+        }
+        .map-link-card:active {
+            background: #f0e3d3;
+            transform: scale(0.98);
+        }
+        .map-link-card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            width: 48px;
+            text-align: center;
+        }
+
+        .wa-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .wa-form input, .wa-form textarea {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid #dccfbc;
+            font-size: 1rem;
+            background: white;
+        }
+        .wa-form input:focus, .wa-form textarea:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(230,180,34,0.2);
+        }
+        .wa-send-btn {
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .wa-send-btn:active {
+            background: #128C7E;
+            transform: scale(0.96);
+        }
+        .footer {
+            background: var(--primary-purple);
+            color: white;
+            padding: 2rem 1.2rem;
+            text-align: center;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 2.2rem;
+            margin: 0 0.7rem;
+            display: inline-block;
+        }
+        .social-icons a:active { color: var(--accent-gold); transform: scale(1.1); }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 15px;
+            background: #25d366;
+            color: white;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            box-shadow: 0 8px 18px rgba(37,211,102,0.4);
+            z-index: 999;
+            text-decoration: none;
+        }
+        .whatsapp-float:active { transform: scale(0.9); }
+
+        .address-text { 
+            font-size: 0.95rem; 
+            margin: 0.2rem 0; 
+            color: #2E1A47;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Nav -->
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <div class="logo-area">
+                <i class="fas fa-pen-ruler"></i>
+                <div class="shop-logo-text">Vrinda Stationary <span>& Digital Shop</span></div>
+            </div>
+            <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" onclick="closeMenu()">Home</a>
+            <a href="#services" onclick="closeMenu()">Services</a>
+            <a href="#products" onclick="closeMenu()">Products</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+        <div class="hero-content">
+            <h1>Vrinda Stationary & Digital Shop</h1>
+            <div class="tagline">Your One-Stop for School & Office Needs</div>
+            <div class="cta-group">
+                <a href="#contact" class="btn btn-primary">📞 Contact Us</a>
+                <a href="#products" class="btn btn-outline">🛍️ Explore Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="container">
+        <h2 class="section-title"><span>Our</span> Services</h2>
+        <div class="services-grid">
+            <div class="service-card"><i class="fas fa-pencil-alt"></i><h3>Stationary Items</h3><p>Notebooks, pens, art supplies, geometry boxes & more.</p></div>
+            <div class="service-card"><i class="fas fa-print"></i><h3>Digital Printing</h3><p>High quality prints, photocopy, scanning, lamination.</p></div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section id="products" class="container" style="background: #fff9f0; border-radius: 48px;">
+        <h2 class="section-title"><span>Popular</span> Categories</h2>
+        <div class="products-grid">
+            <div class="product-item"><i class="fas fa-book"></i><h3>Notebooks</h3></div>
+            <div class="product-item"><i class="fas fa-pen-fancy"></i><h3>Pens & Pencils</h3></div>
+            <div class="product-item"><i class="fas fa-palette"></i><h3>Art & Craft</h3></div>
+            <div class="product-item"><i class="fas fa-calculator"></i><h3>Office Supplies</h3></div>
+        </div>
+    </section>
+
+    <!-- Contact - without Google Maps iframe (removed as requested) -->
+    <section id="contact" class="container">
+        <h2 class="section-title"><span>Get in</span> Touch</h2>
+        <div class="contact-row">
+            <!-- Address block with clickable map link (opens external Google Maps) -->
+            <a class="map-link-card" href="https://maps.google.com/?q=JPR2%2B9XH+Vrinda+Stationary+%26+Digital+Shop+Chriaw+Buzurg+Deoria+Uttar+Pradesh+274202" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-location-dot"></i>
+                <div>
+                    <div class="address-text"><strong>📍 JPR2+9XH Vrinda Stationary & Digital Shop</strong></div>
+                    <div class="address-text">Chriaw Buzurg, Deoria, Uttar Pradesh 274202</div>
+                    <small style="color:#9b4d96;">Tap to open in Google Maps</small>
+                </div>
+            </a>
+
+            <div style="margin: 0.5rem 0 1rem;">
+                <p style="display: flex; gap: 0.8rem; align-items: center; margin-bottom: 1rem;"><i class="fas fa-phone-alt" style="color:var(--accent-gold); font-size:1.8rem;"></i> <strong>+91 73886 85363</strong></p>
+                <p style="display: flex; gap: 0.8rem;"><i class="fas fa-envelope" style="color:var(--accent-gold); font-size:1.8rem;"></i> vrinda.stationary@shop.com</p>
+            </div>
+
+            <!-- WhatsApp contact form -->
+            <form id="waForm" class="wa-form" onsubmit="sendWAmessage(event)">
+                <input type="text" id="waName" placeholder="Your name *" required>
+                <textarea id="waMsg" rows="2" placeholder="I need information about ... (stationary / office supplies)" required></textarea>
+                <button type="submit" class="wa-send-btn"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="margin: 1.5rem 0 0;">© 2025 Vrinda Stationary & Digital Shop | All rights reserved</p>
+    </footer>
+
+    <!-- WhatsApp floating button -->
+    <a href="https://wa.me/917388685363" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        const hamburger = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (mobileMenu.style.display === 'flex') mobileMenu.style.display = 'none';
+            else mobileMenu.style.display = 'flex';
+        });
+        window.closeMenu = function() { mobileMenu.style.display = 'none'; };
+
+        function sendWAmessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('waName').value.trim();
+            const msg = document.getElementById('waMsg').value.trim();
+            if (!name || !msg) return;
+            const phone = '917388685363';
+            const text = `Hello Vrinda Shop, I am ${name}. ${msg}`;
+            const encoded = encodeURIComponent(text);
+            window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "#") return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
